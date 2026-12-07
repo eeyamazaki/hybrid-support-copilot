@@ -35,12 +35,33 @@ Copy-Item .env.example .env
 
 # 4. Baixar dataset + manual PDF
 .venv\Scripts\python.exe -m src.training.download_data
+
+# 5. Treinar modelos, registrar no MLflow e gerar artefatos
+.venv\Scripts\python.exe -m src.training.train
+
+# 6. Subir painel do MLflow e rodar testes
+.venv\Scripts\mlflow.exe ui --backend-store-uri sqlite:///mlflow.db --port 5000
+.venv\Scripts\python.exe -m pytest -v
 ```
+
+Notebooks de estudo em `notebooks/`:
+- `01_eda.ipynb`: Análise Exploratória (distribuição de idiomas, nulos, desbalanceamento de filas, tamanho dos textos e inspeção do PDF).
+- `02_feature_engineering_and_contracts.ipynb`: limpeza, descritores de texto, TF-IDF e validação de *Data Contract* com Pandera.
+- `03_modeling_and_mlflow.ipynb`: split estratificado, comparação de modelos clássicos, matrizes de confusão e experimentos no MLflow.
 
 ---
 
-## 4. `[TODO P1]` Resultados da Modelagem Clássica (MLflow)
-> *Esta tabela será preenchida pela P1 após a execução dos notebooks e do `src/training/train.py`.*
+## 4. Resultados da Modelagem Clássica (MLflow)
+
+Dataset limpo em inglês (`11.922` tickets; split estratificado `9.537` treino / `2.385` teste) consolidado em 3 filas operacionais (`Technical Support`, `Customer Service`, `Billing and Payments`):
+
+| Modelo (`run_name`) | Accuracy | F1-Macro | F1-Weighted | Tempo (s) | Status no MLflow Registry |
+|---|---:|---:|---:|---:|---|
+| **`tfidf_logreg`** (`LogisticRegression`) | `0.7220` | **`0.7121`** | `0.7270` | `1.97` | **`support-ticket-classifier` v1 (`champion`)** |
+| `tfidf_linearsvc` (`CalibratedLinearSVC`) | **`0.7509`** | `0.6983` | **`0.7308`** | `10.55` | Avaliado |
+| `tfidf_svd_xgboost` (`TruncatedSVD + XGBoost`) | `0.7384` | `0.6649` | `0.7087` | `3.00` | Avaliado |
+
+> Critério de promoção: maior `F1-Macro` para equilibrar o desempenho entre todas as filas operacionais. Artefatos gerados: `models/champion_model.joblib`, `models/model_metadata.json` e `data/processed/reference.parquet`.
 
 ---
 

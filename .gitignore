@@ -8,5 +8,6 @@ __pycache__/
 data/raw/*.csv
 data/processed/
 mlartifacts/
+mlruns/
 mlflow.db
 reports/inference_logs.jsonl

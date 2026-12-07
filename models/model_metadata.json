@@ -1,0 +1,56 @@
+{
+  "champion_model": "tfidf_logreg",
+  "mlflow_run_id": "c11c0192f77e4c9cb09a45ac9d09af07",
+  "mlflow_model_name": "support-ticket-classifier",
+  "mlflow_model_version": "1",
+  "mlflow_alias": "champion",
+  "classes": [
+    "Billing and Payments",
+    "Customer Service",
+    "Technical Support"
+  ],
+  "technical_queues": [
+    "Technical Support"
+  ],
+  "queue_consolidation_map": {
+    "Technical Support": "Technical Support",
+    "Service Outages and Maintenance": "Technical Support",
+    "Product Support": "Technical Support",
+    "IT Support": "Technical Support",
+    "Billing and Payments": "Billing and Payments",
+    "Returns and Exchanges": "Customer Service",
+    "Customer Service": "Customer Service",
+    "Sales and Pre-Sales": "Customer Service",
+    "Human Resources": "Customer Service",
+    "General Inquiry": "Customer Service"
+  },
+  "dataset_source": "Tobi-Bueck/customer-support-tickets (dataset-tickets-multi-lang-4-20k.csv, en)",
+  "train_rows": 9537,
+  "test_rows": 2385,
+  "results": [
+    {
+      "name": "tfidf_logreg",
+      "run_id": "c11c0192f77e4c9cb09a45ac9d09af07",
+      "accuracy": 0.722,
+      "f1_macro": 0.7121,
+      "f1_weighted": 0.727,
+      "train_seconds": 1.972
+    },
+    {
+      "name": "tfidf_linearsvc",
+      "run_id": "3eb2b9d2dedf4e13ac0080f7021dfe4e",
+      "accuracy": 0.7509,
+      "f1_macro": 0.6983,
+      "f1_weighted": 0.7308,
+      "train_seconds": 10.553
+    },
+    {
+      "name": "tfidf_svd_xgboost",
+      "run_id": "2edcb190b1b04b44880691a65440ba0c",
+      "accuracy": 0.7384,
+      "f1_macro": 0.6649,
+      "f1_weighted": 0.7087,
+      "train_seconds": 2.995
+    }
+  ]
+}
