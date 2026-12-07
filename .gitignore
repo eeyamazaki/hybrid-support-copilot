@@ -1,0 +1,12 @@
+.venv/
+.env
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+data/raw/*.csv
+data/processed/
+mlartifacts/
+mlflow.db
+reports/inference_logs.jsonl

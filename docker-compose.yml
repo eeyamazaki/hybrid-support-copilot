@@ -1,0 +1,6 @@
+# TODO (P4): Orquestrar localmente os serviços `mlflow` (porta 5000) e `api` (porta 8000).
+# Dicas:
+# - Montar volumes ./mlflow.db e ./mlartifacts para persistir experimentos da P1.
+# - Passar env_file: .env para o serviço `api`.
+# - Aplicar hardening de segurança (no-new-privileges:true, cap_drop: ALL).
+services: {}
