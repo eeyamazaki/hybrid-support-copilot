@@ -1,4 +1,4 @@
-# TODO (P4): Implementar Dockerfile para subir a API FastAPI em produção.
+# TODO (Etapa 4): Implementar Dockerfile para subir a API FastAPI em produção.
 # Requisitos do Datathon e boas práticas (Aula 5 - OWASP Docker Security Cheat Sheet):
 # 1. Base leve Python 3.11 (ex.: FROM python:3.11-slim)
 # 2. Instalar requirements.txt sem cache (--no-cache-dir)

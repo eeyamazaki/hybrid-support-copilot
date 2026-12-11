@@ -11,3 +11,4 @@ mlartifacts/
 mlruns/
 mlflow.db
 reports/inference_logs.jsonl
+handoffs/

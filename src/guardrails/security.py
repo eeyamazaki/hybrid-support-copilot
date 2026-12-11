@@ -1,4 +1,4 @@
-"""Contrato da camada de Guardrails & Privacy by Design (LGPD) — Responsabilidade: P2.
+"""Contrato da camada de Guardrails & Privacy by Design (LGPD) — Etapa 2.
 
 Referências das aulas:
 - Aula 5 (Segurança, Guardrails e Boas Práticas): defesa contra prompt injection direta/indireta e jailbreak (DAN).
@@ -19,27 +19,27 @@ class GuardrailViolationError(Exception):
 
 
 def mask_pii(text: str) -> tuple[str, list[str]]:
-    """TODO (P2): Detectar e mascarar PII (CPF válido, CNPJ, e-mail, telefone, cartão via Luhn).
+    """TODO (Etapa 2): Detectar e mascarar PII (CPF válido, CNPJ, e-mail, telefone, cartão via Luhn).
 
     Retorna:
         (texto_mascarado, lista_de_entidades_detectadas)
     """
-    raise NotImplementedError("TODO (P2): Implementar mask_pii em src/guardrails/security.py")
+    raise NotImplementedError("TODO (Etapa 2): Implementar mask_pii em src/guardrails/security.py")
 
 
 def validate_input_guardrails(text: str) -> dict:
-    """TODO (P2): Validar prompt do usuário contra prompt injection, jailbreak (ex.: DAN) e tópicos proibidos.
+    """TODO (Etapa 2): Validar prompt do usuário contra prompt injection, jailbreak (ex.: DAN) e tópicos proibidos.
 
     Deve lançar GuardrailViolationError em caso de violação, ou retornar {"status": "passed"}.
     """
-    raise NotImplementedError("TODO (P2): Implementar validate_input_guardrails em src/guardrails/security.py")
+    raise NotImplementedError("TODO (Etapa 2): Implementar validate_input_guardrails em src/guardrails/security.py")
 
 
 def sanitize_retrieved_chunks(documents: Iterable) -> list:
-    """TODO (P2): Filtrar chunks recuperados do PDF contra prompt injection indireta."""
-    raise NotImplementedError("TODO (P2): Implementar sanitize_retrieved_chunks em src/guardrails/security.py")
+    """TODO (Etapa 2): Filtrar chunks recuperados do PDF contra prompt injection indireta."""
+    raise NotImplementedError("TODO (Etapa 2): Implementar sanitize_retrieved_chunks em src/guardrails/security.py")
 
 
 def validate_output_guardrails(answer: str) -> tuple[str, list[str]]:
-    """TODO (P2): Garantir que a resposta do LLM não vaze PII."""
-    raise NotImplementedError("TODO (P2): Implementar validate_output_guardrails em src/guardrails/security.py")
+    """TODO (Etapa 2): Garantir que a resposta do LLM não vaze PII."""
+    raise NotImplementedError("TODO (Etapa 2): Implementar validate_output_guardrails em src/guardrails/security.py")

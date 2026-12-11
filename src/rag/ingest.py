@@ -1,6 +1,6 @@
-"""Ingestão do manual técnico em PDF para banco vetorial FAISS — Responsabilidade: P2.
+"""Ingestão do manual técnico em PDF para banco vetorial FAISS — Etapa 2.
 
-Passos esperados (P2):
+Passos esperados (Etapa 2):
 1. Carregar `data/raw/netgear_r7000_manual.pdf` com PyPDFLoader.
 2. Dividir em chunks com RecursiveCharacterTextSplitter (ex.: chunk_size=800, chunk_overlap=150).
 3. Gerar embeddings com FastEmbedEmbeddings (`settings.EMBEDDING_MODEL`).
@@ -9,8 +9,8 @@ Passos esperados (P2):
 
 
 def build_vectorstore() -> int:
-    """TODO (P2): Ler PDF, gerar chunks + embeddings e salvar índice FAISS localmente."""
-    raise NotImplementedError("TODO (P2): Implementar build_vectorstore em src/rag/ingest.py")
+    """TODO (Etapa 2): Ler PDF, gerar chunks + embeddings e salvar índice FAISS localmente."""
+    raise NotImplementedError("TODO (Etapa 2): Implementar build_vectorstore em src/rag/ingest.py")
 
 
 def main() -> None:

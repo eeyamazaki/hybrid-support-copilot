@@ -4,13 +4,13 @@ Plataforma híbrida de suporte técnico ponta a ponta: um **modelo clássico** (
 
 ---
 
-## 1. Divisão da Equipe e Guia de Trabalho
+## 1. Arquitetura em Etapas
 
-Consulte o arquivo [CONTRIBUTING.md](CONTRIBUTING.md) para ver as branches, os contratos de interface e o checklist de cada participante:
-- **P1 — Dados, EDA & Modelagem Clássica (MLflow)**
-- **P2 — Pipeline RAG (PDF + FAISS + Gemini) & Guardrails**
-- **P3 — API FastAPI (Pydantic) & Observabilidade (Evidently AI)**
-- **P4 — Dockerização, Arquitetura Cloud, Governança LGPD & Vídeo Pitch (STAR)**
+O projeto segue uma arquitetura modular organizada em quatro frentes:
+- **Etapa 1 — Triagem Clássica, MLflow & API:** ingestão, análise exploratória, *data contract* (Pandera), treinamento clássico com tracking no MLflow e API REST (FastAPI).
+- **Etapa 2 — IA Generativa (RAG) & Guardrails:** indexação do manual PDF (FAISS), geração fundamentada via LLM (Gemini) e proteção contra *prompt injection* + mascaramento de PII (LGPD).
+- **Etapa 3 — Observabilidade & Validação:** simulação de *Data Drift* com relatório HTML no Evidently AI e validação estrutural de entradas na API (Pydantic).
+- **Etapa 4 — Dockerização, Nuvem & Governança:** empacotamento Docker (boas práticas OWASP), arquitetura de escala em nuvem, conformidade LGPD, Model Card e apresentação STAR.
 
 ---
 
@@ -65,15 +65,15 @@ Dataset limpo em inglês (`11.922` tickets; split estratificado `9.537` treino /
 
 ---
 
-## 5. `[TODO P4]` Arquitetura de Nuvem (AWS / GCP)
+## 5. `[TODO Etapa 4]` Arquitetura de Nuvem (AWS / GCP)
 > *Desenhar diagrama (Mermaid ou imagem) e descrever como escalar os containers em nuvem (API Gateway, ECS Fargate / Cloud Run, Secrets Manager, S3/GCS, banco vetorial gerenciado e job periódico de Drift).*
 
 ---
 
-## 6. `[TODO P4]` Privacy By Design (LGPD) & Model Card
+## 6. `[TODO Etapa 4]` Privacy By Design (LGPD) & Model Card
 > *Documentar proteção de PII antes do envio ao LLM (CPF, e-mail, telefone), política de retenção de logs em camadas, direito à revisão humana (Art. 20 LGPD) e ficha técnica (Model Card).*
 
 ---
 
-## 7. `[TODO P4]` Roteiro do Vídeo Pitch (5 min — STAR)
+## 7. `[TODO Etapa 4]` Roteiro do Vídeo Pitch (5 min — STAR)
 > *Estruturar Situação, Tarefa, Ação (Swagger, MLflow UI e Evidently Drift HTML) e Resultado.*

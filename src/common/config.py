@@ -4,7 +4,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
-# Regra de negócio travada entre P1, P2 e P3: apenas esta fila aciona o RAG.
+# Regra de negócio do roteamento híbrido: apenas esta fila aciona o RAG.
 TECHNICAL_QUEUES: set[str] = {"Technical Support"}
 
 
